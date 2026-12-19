@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.1.0",
+  "device": {
+    "marketing_name": "Lenovo LOQ 15AHP10",
+    "model_code": "15AHP10",
+    "machine_type": "83JG",
+    "dmi": {
+      "sys_vendor": "LENOVO",
+      "product_name": "83JG",
+      "system_version": "LOQ 15AHP10",
+      "motherboard": "LNVNB161216",
+      "bios_prefix": "R8CN",
+      "known_bios_versions": ["R8CN23WW", "R8CN25WW"]
+    },
+    "target_os": {
+      "distro": "Linux Mint 22.3 Cinnamon (64-bit)",
+      "ubuntu_base": "24.04 Noble",
+      "kernel": "7.0.0-44-generic"
+    }
+  },
+  "hardware": {
+    "cpu": {
+      "model": "AMD Ryzen 7 250",
+      "architecture": "Zen 4 (Hawk Point / Ryzen 200 Series, 4nm FP8)",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.3,
+      "boost_clock_ghz": 5.1,
+      "l2_cache_mb": 8,
+      "l3_cache_mb": 16,
+      "nominal_tdp_w": 28.0,
+      "long_ppt_w": 43.0,
+      "short_ppt_w": 53.0,
+      "tjmax_c": 100.0,
+      "safe_target_max_c": 88.0,
+      "emergency_override_c": 92.0,
+      "igpu": "AMD Radeon 780M (12 CU, RDNA 3)",
+      "npu": "AMD Ryzen AI (up to 16 TOPS)",
+      "linux_hwmon_drivers": ["k10temp", "amdgpu"]
+    },
+    "dgpu": {
+      "model": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "vram_gb": 8,
+      "vram_type": "GDDR7",
+      "boost_clock_mhz": 2497,
+      "max_tgp_w": 100.0,
+      "ai_tops": 572,
+      "architecture": "Blackwell",
+      "throttle_temp_c": 87.0,
+      "safe_target_max_c": 80.0,
+      "emergency_override_c": 83.0,
+      "linux_driver_requirement": "nvidia-open >= 570"
+    },
+    "cooling": {
+      "marketing_name": "Lenovo LOQ Hyperchamber Cooling",
+      "fan_count": 2,
+      "fans": [
+        { "id": 1, "hwmon_index": 1, "role": "CPU Fan", "approx_max_rpm": 4600 },
+        { "id": 2, "hwmon_index": 2, "role": "GPU Fan", "approx_max_rpm": 4600 }
+      ],
+      "default_rpm_ladder": [0, 1600, 1900, 2200, 2500, 2900, 3300, 3700, 4100, 4400, 4600],
+      "skip_ic_temp": true,
+      "embedded_controller": {
+        "chip": "ITE IT5508",
+        "chip_id_hex": "0x5508",
+        "bus": "eSPI/LPC",
+        "raw_ec_access_safe": false,
+        "reason": "Raw EC RAM offsets are misaligned on EC 0x5508; must use ACPI/WMI3 methods."
+      },
+      "ai_chip": "Lenovo LA1",
+      "acpi_vpc_id": "VPC2004"
+    },
+    "power": {
+      "battery_wh_options": [60, 80],
+      "ac_adapter_w_options": [170, 245],
+      "usb_pd_w_range": [65, 100],
+      "custom_mode_requires_ac": true
+    }
+  },
+  "wmi_interfaces": {
+    "gamezone_data": {
+      "class": "LENOVO_GAMEZONE_DATA",
+      "acpi_method": "WMAA",
+      "guid": "887B54E3-DDDC-4B2C-8B88-68A26A8835D0",
+      "thermal_modes": {
+        "quiet": { "id": 1, "platform_profile": "low-power", "led_color": "blue" },
+        "balanced": { "id": 2, "platform_profile": "balanced", "led_color": "white" },
+        "performance": { "id": 3, "platform_profile": "performance", "led_color": "red" },
+        "extreme": { "id": 224, "platform_profile": "max-power", "led_color": "purple", "drops_custom_fan_writes": true },
+        "custom": { "id": 255, "platform_profile": "custom", "led_color": "purple", "allows_custom_fan_control": true }
+      }
+    },
+    "fan_method": {
+      "class": "LENOVO_FAN_METHOD",
+      "acpi_method": "WMAB",
+      "guid": "92549549-4BDE-4F06-AC04-CE8BF898DBAA",
+      "table_points": 10,
+      "level_range": [0, 10],
+      "speed_only": true
+    },
+    "other_method": {
+      "class": "LENOVO_OTHER_METHOD",
+      "acpi_method": "WMAE",
+      "guid": "DC2A8805-3A8C-41BA-A6F7-092E0089CD3B",
+      "capability_data_00_guid": "362A3AFE-3D96-4665-8530-96DAD5BB300E",
+      "capability_data_01_guid": "7A8F5407-CB67-4D6E-B547-39B3BE018154",
+      "fan_test_data_guid": "B642801B-3D21-45DE-90AE-6E86F164FB21"
+    }
+  },
+  "linux_backends": {
+    "mainline_lenovo_wmi": {
+      "drivers": ["lenovo-wmi-gamezone", "lenovo-wmi-other", "lenovo-wmi-events"],
+      "hwmon_name": "lenovo_wmi_other",
+      "platform_profile_glob": "/sys/class/platform-profile/*/profile",
+      "fan_target_one_way_latch_risk": true
+    },
+    "legion_laptop_dkms": {
+      "project": "johnfanv2/LenovoLegionLinux",
+      "min_commit": "8b7e94f",
+      "model_config": "model_r8cn",
+      "hwmon_name": "legion_hwmon",
+      "platform_dir": "/sys/bus/platform/devices/legion"
+    }
+  },
+  "safety_rules": {
+    "forbid_raw_ec_io": true,
+    "gate_fan_writes_to_custom_mode": true,
+    "gate_fan_fullspeed_to_custom_mode": true,
+    "clamp_wmi_fan_levels": [0, 10],
+    "cpu_emergency_override_c": 92.0,
+    "gpu_emergency_override_c": 83.0,
+    "reapply_on_boot_and_resume": true,
+    "avoid_waking_suspended_dgpu": true
+  }
+}

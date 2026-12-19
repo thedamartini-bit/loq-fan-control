@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=LOQ Fan Control
+GenericName=Laptop Fan Controller
+Comment=Acoustic-first dynamic fan control for Lenovo LOQ 15AHP10
+Exec=/usr/bin/loq-fan-control
+Icon=sensors-fan-symbolic
+Terminal=false
+Categories=System;Settings;HardwareSettings;GTK;
+Keywords=lenovo;loq;fan;quiet;thermal;cooling;
+StartupNotify=true

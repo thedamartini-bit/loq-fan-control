@@ -1,0 +1,93 @@
+/* Native Linux Mint / Cinnamon friendly GTK3 styling for LOQ Fan Control */
+
+.metric-card {
+    background-color: alpha(@theme_base_color, 0.92);
+    border: 1px solid alpha(@borders, 0.85);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.metric-title {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.72;
+}
+
+.metric-value {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.metric-sub {
+    font-size: 11px;
+    opacity: 0.78;
+}
+
+.status-banner {
+    background-color: alpha(@theme_selected_bg_color, 0.12);
+    border: 1px solid alpha(@theme_selected_bg_color, 0.35);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.status-banner-emergency {
+    background-color: alpha(#e01b24, 0.16);
+    border: 1px solid alpha(#e01b24, 0.55);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.warning-box {
+    background-color: alpha(#e5a50a, 0.14);
+    border: 1px solid alpha(#e5a50a, 0.45);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.mode-btn {
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+
+.mode-btn:checked {
+    background-image: none;
+    background-color: #26a269;
+    border-color: #1f8a58;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+.badge-pill {
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge-ac {
+    background-color: alpha(#2ec27e, 0.20);
+    color: #26a269;
+}
+
+.badge-bat {
+    background-color: alpha(#e5a50a, 0.22);
+    color: #c68400;
+}
+
+.badge-sim {
+    background-color: alpha(#9141ac, 0.20);
+    color: #9141ac;
+}
+
+.section-heading {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.curve-frame {
+    background-color: #161b22;
+    border: 1px solid alpha(@borders, 0.9);
+    border-radius: 10px;
+}

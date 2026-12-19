@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loq-fan-control"
+version = "0.1.5"
+description = "Native Linux Mint (Python + GTK3) dynamic fan controller tailored for Lenovo LOQ 15AHP10 (83JG / R8CN)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "LOQ Fan Control Contributors" }]
+keywords = ["lenovo", "loq", "15ahp10", "fan-control", "linux-mint", "gtk3", "wmi"]
+
+[project.scripts]
+loq-fan-control = "loq_fan_control.ui.app_window:main"
+loq-fan-daemon = "loq_fan_control.daemon:main"
+loq-fan-cli = "loq_fan_control.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["loq_fan_control*"]
+
+[tool.setuptools.package-data]
+loq_fan_control = ["ui/*.css"]

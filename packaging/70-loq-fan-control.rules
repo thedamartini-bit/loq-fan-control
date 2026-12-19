@@ -1,0 +1,21 @@
+# udev rules for LOQ Fan Control on Linux Mint 22.3 (Lenovo LOQ 15AHP10 / 83JG)
+# Grants non-root desktop users (sudo / plugdev / active seat) write access strictly
+# to thermal profile & fan-control sysfs nodes, plus read-only access to CPU RAPL wattage.
+
+# 1. Mainline Linux 7.0 lenovo-wmi-gamezone platform-profile
+SUBSYSTEM=="platform-profile", ACTION=="add|change", RUN+="/bin/sh -c 'chgrp sudo /sys%p/profile 2>/dev/null || true; chmod 0664 /sys%p/profile 2>/dev/null || true'"
+
+# 2. Legacy ACPI platform_profile path (if present)
+KERNEL=="platform_profile", ACTION=="add|change", RUN+="/bin/sh -c 'chgrp sudo /sys/firmware/acpi/platform_profile 2>/dev/null || true; chmod 0664 /sys/firmware/acpi/platform_profile 2>/dev/null || true'"
+
+# 3. Mainline Linux 7.0 lenovo-wmi-other fanX_target (opt-in precision RPM control)
+SUBSYSTEM=="hwmon", ATTR{name}=="lenovo_wmi_other", ACTION=="add|change", RUN+="/bin/sh -c 'for f in /sys%p/fan*_target; do [ -e \"$f\" ] && chgrp sudo \"$f\" && chmod 0664 \"$f\"; done'"
+
+# 4. LenovoLegionLinux (legion-laptop model_r8cn) WMI3 10-point fan table
+SUBSYSTEM=="hwmon", ATTR{name}=="legion_hwmon", ACTION=="add|change", RUN+="/bin/sh -c 'for f in /sys%p/pwm1_auto_point*_pwm; do [ -e \"$f\" ] && chgrp sudo \"$f\" && chmod 0664 \"$f\"; done'"
+
+# 5. LenovoLegionLinux platform powermode & custom-gated fan_fullspeed
+SUBSYSTEM=="platform", KERNEL=="legion", ACTION=="add|bind|change", RUN+="/bin/sh -c 'for f in /sys%p/powermode /sys%p/fan_fullspeed; do [ -e \"$f\" ] && chgrp sudo \"$f\" && chmod 0664 \"$f\"; done'"
+
+# 6. Read-only CPU package energy counter for TDP anticipation (Ryzen 7 250 28W TDP)
+SUBSYSTEM=="powercap", KERNEL=="intel-rapl:0", ACTION=="add|change", RUN+="/bin/sh -c 'chmod 0444 /sys%p/energy_uj 2>/dev/null || true'"
