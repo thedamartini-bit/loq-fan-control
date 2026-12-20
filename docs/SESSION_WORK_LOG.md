@@ -93,3 +93,15 @@ Ran a controlled 4-phase live calibration harness on Ryan's LOQ 15AHP10 (idle + 
   - Short `45 W` boost burst: held **`0 / 0 RPM`** across the burst, peaked at whisper `1100 RPM`
   - Sustained `40 W` PPT (`50 W` short burst): smooth ramp to **`2100 / 2400 RPM`**, stabilizing at **`69.6–71.5 °C`** (peak `79.2 °C`)
   - Cooldown back to silent **`0 / 0 RPM`**: **`20 s`** with zero hunting/oscillation.
+
+---
+
+## Phase 7 — Tray Icon & Single-Click Menu UX Polish (`v0.1.6` – `v0.1.7`)
+1. **Custom Lenovo LOQ "O"-Hub Fan Icons (`v0.1.6`):**
+   - Created custom vector icons in `loq_fan_control/ui/icons/`:
+     - `loq-fan-control-tray.svg` (7 swept cooling-fan blades surrounding a recessed `#161b22` hub with the Lenovo LOQ split-ring "O" in `#2ec27e` Mint-emerald, tuned for crisp `24×24` legibility on dark and light Cinnamon panels).
+     - `loq-fan-control.svg` (matching rounded-tile app/window icon for the GTK3 window, Alt-Tab switcher, and Mint application menu).
+   - Replaced missing `sensors-fan-symbolic` in `tray.py` and `packaging/loq-fan-control.desktop`; updated `packaging/build_deb.sh` to install scalable SVGs + pre-rendered `24×24`/`48×48` PNGs into `/usr/share/icons/hicolor/` and refresh `gtk-update-icon-cache`.
+2. **Live CPU & GPU Telemetry in Single-Click Tray Menu (`v0.1.7`):**
+   - Updated `SystemTrayController` (`tray.py`) and `app_window.py` so single-clicking the Cinnamon tray icon displays live paired status lines right above the profile switcher (`CPU <temp>°C · CPU Fan <rpm> RPM` and `GPU <temp|Sleeping> · GPU Fan <rpm> RPM`) while keeping wake-safe RTX 5060 behavior and all existing functionality unchanged.
+   - Built, verified (`15/15` unit tests + live Cinnamon tray verification), and installed `dist/loq-fan-control_0.1.7_all.deb`.

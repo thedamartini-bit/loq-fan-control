@@ -25,7 +25,7 @@ chmod +x packaging/install.sh
 # Option B: Build and install the native .deb package
 chmod +x packaging/build_deb.sh
 ./packaging/build_deb.sh
-sudo apt install ./dist/loq-fan-control_0.1.5_all.deb
+sudo apt install ./dist/loq-fan-control_0.1.7_all.deb
 systemctl --user enable --now loq-fan-control.service
 ```
 

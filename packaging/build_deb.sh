@@ -7,7 +7,7 @@ umask 022
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 PKG_NAME="loq-fan-control"
-VERSION="0.1.5"
+VERSION="0.1.7"
 BUILD_ROOT="$PROJECT_DIR/dist/deb_stage/${PKG_NAME}_${VERSION}_all"
 OUT_DEB="$PROJECT_DIR/dist/${PKG_NAME}_${VERSION}_all.deb"
 
@@ -20,7 +20,11 @@ mkdir -p \
     "$BUILD_ROOT/etc/udev/rules.d" \
     "$BUILD_ROOT/lib/systemd/system-sleep" \
     "$BUILD_ROOT/usr/lib/systemd/user" \
-    "$BUILD_ROOT/usr/share/applications"
+    "$BUILD_ROOT/usr/share/applications" \
+    "$BUILD_ROOT/usr/share/icons/hicolor/scalable/apps" \
+    "$BUILD_ROOT/usr/share/icons/hicolor/scalable/status" \
+    "$BUILD_ROOT/usr/share/icons/hicolor/24x24/status" \
+    "$BUILD_ROOT/usr/share/icons/hicolor/48x48/apps"
 
 cp -r "$PROJECT_DIR/loq_fan_control" "$BUILD_ROOT/usr/lib/python3/dist-packages/"
 find "$BUILD_ROOT/usr/lib/python3/dist-packages/loq_fan_control" -name "__pycache__" -exec rm -rf {} +
@@ -50,6 +54,24 @@ install -m 644 "$SCRIPT_DIR/70-loq-fan-control.rules" "$BUILD_ROOT/etc/udev/rule
 install -m 755 "$SCRIPT_DIR/loq-fan-control-resume.sh" "$BUILD_ROOT/lib/systemd/system-sleep/loq-fan-control"
 install -m 644 "$SCRIPT_DIR/loq-fan-control.service" "$BUILD_ROOT/usr/lib/systemd/user/loq-fan-control.service"
 install -m 644 "$SCRIPT_DIR/loq-fan-control.desktop" "$BUILD_ROOT/usr/share/applications/loq-fan-control.desktop"
+install -m 644 "$PROJECT_DIR/loq_fan_control/ui/icons/loq-fan-control.svg" "$BUILD_ROOT/usr/share/icons/hicolor/scalable/apps/loq-fan-control.svg"
+install -m 644 "$PROJECT_DIR/loq_fan_control/ui/icons/loq-fan-control-tray.svg" "$BUILD_ROOT/usr/share/icons/hicolor/scalable/status/loq-fan-control-tray.svg"
+python3 - "$PROJECT_DIR/loq_fan_control/ui/icons" "$BUILD_ROOT/usr/share/icons/hicolor" <<'PYEOF'
+import sys
+from pathlib import Path
+import gi
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import GdkPixbuf
+
+src = Path(sys.argv[1])
+dst = Path(sys.argv[2])
+GdkPixbuf.Pixbuf.new_from_file_at_scale(str(src / "loq-fan-control-tray.svg"), 24, 24, True).savev(
+    str(dst / "24x24/status/loq-fan-control-tray.png"), "png", [], []
+)
+GdkPixbuf.Pixbuf.new_from_file_at_scale(str(src / "loq-fan-control.svg"), 48, 48, True).savev(
+    str(dst / "48x48/apps/loq-fan-control.png"), "png", [], []
+)
+PYEOF
 
 cat > "$BUILD_ROOT/DEBIAN/control" <<EOF
 Package: ${PKG_NAME}
@@ -78,6 +100,9 @@ fi
 if command -v udevadm >/dev/null 2>&1; then
     udevadm control --reload-rules || true
     udevadm trigger --subsystem-match=platform-profile --subsystem-match=hwmon --subsystem-match=platform --subsystem-match=powercap || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
 fi
 exit 0
 EOF

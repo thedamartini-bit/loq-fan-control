@@ -67,6 +67,15 @@ class LoqFanAppWindow(Gtk.Window):
         self.set_border_width(0)
         self.set_position(Gtk.WindowPosition.CENTER)
 
+        app_icon = Path(__file__).parent / "icons/loq-fan-control.svg"
+        if app_icon.exists():
+            try:
+                self.set_icon_from_file(str(app_icon))
+            except Exception:  # noqa: BLE001
+                self.set_icon_name("loq-fan-control")
+        else:
+            self.set_icon_name("loq-fan-control")
+
         self._load_css()
         self._build_header()
         self._build_body()
@@ -739,7 +748,15 @@ class LoqFanAppWindow(Gtk.Window):
                 cpu_emergency_c=self._config.acoustic.cpu_emergency_c,
                 gpu_emergency_c=self._config.acoustic.gpu_emergency_c,
             )
-            self._tray.update(status.active_mode, t.cpu_temp_c, t.fan1_rpm, d.acoustic_state)
+            self._tray.update(
+                status.active_mode,
+                t.cpu_temp_c,
+                t.fan1_rpm,
+                d.acoustic_state,
+                fan2_rpm=t.fan2_rpm,
+                gpu_temp_c=t.gpu_temp_c,
+                gpu_awake=t.gpu_awake,
+            )
 
         return True
 

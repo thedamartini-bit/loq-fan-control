@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e242d"/>
+      <stop offset="100%" stop-color="#11161d"/>
+    </linearGradient>
+    <linearGradient id="bladeAppGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#a8b5c4"/>
+    </linearGradient>
+    <linearGradient id="loqAppOGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#33d17a"/>
+      <stop offset="100%" stop-color="#26a269"/>
+    </linearGradient>
+    <mask id="loqAppOMask">
+      <rect x="0" y="0" width="128" height="128" fill="#ffffff"/>
+      <g transform="rotate(42 64 64)">
+        <rect x="59.8" y="32" width="8.4" height="18" fill="#000000"/>
+        <rect x="59.8" y="78" width="8.4" height="18" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Rounded dark Linux Mint / LOQ hardware tile -->
+  <rect x="6" y="6" width="116" height="116" rx="26" ry="26"
+        fill="url(#bgGrad)" stroke="#2ec27e" stroke-opacity="0.45" stroke-width="2.5"/>
+
+  <!-- Outer fan housing shroud -->
+  <circle cx="64" cy="64" r="51" fill="#0d1117" stroke="#30363d" stroke-width="2.5"/>
+
+  <!-- 7 sleek swept scimitar Hyperchamber fan blades nested cleanly inside shroud -->
+  <g fill="url(#bladeAppGrad)" stroke="#0d1117" stroke-opacity="0.6" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M 64 42 C 67 27, 81 19, 95 22 C 86 31, 83 40, 79 49 Z" transform="rotate(0 64 64)"/>
+    <path d="M 64 42 C 67 27, 81 19, 95 22 C 86 31, 83 40, 79 49 Z" transform="rotate(51.43 64 64)"/>
+    <path d="M 64 42 C 67 27, 81 19, 95 22 C 86 31, 83 40, 79 49 Z" transform="rotate(102.86 64 64)"/>
+    <path d="M 64 42 C 67 27, 81 19, 95 22 C 86 31, 83 40, 79 49 Z" transform="rotate(154.29 64 64)"/>
+    <path d="M 64 42 C 67 27, 81 19, 95 22 C 86 31, 83 40, 79 49 Z" transform="rotate(205.71 64 64)"/>
+    <path d="M 64 42 C 67 27, 81 19, 95 22 C 86 31, 83 40, 79 49 Z" transform="rotate(257.14 64 64)"/>
+    <path d="M 64 42 C 67 27, 81 19, 95 22 C 86 31, 83 40, 79 49 Z" transform="rotate(308.57 64 64)"/>
+  </g>
+
+  <!-- Recessed dark hub -->
+  <circle cx="64" cy="64" r="25" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Iconic Lenovo LOQ "O" inner ring -->
+  <g mask="url(#loqAppOMask)">
+    <rect x="46" y="46" width="36" height="36" rx="13" ry="13"
+          fill="none" stroke="url(#loqAppOGrad)" stroke-width="7.2"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Crisp metallic silver-white turbine blade gradient -->
+    <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#b8c4d2"/>
+    </linearGradient>
+    <!-- Mint-emerald LOQ "O" accent gradient matching app aesthetics -->
+    <linearGradient id="loqOGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#33d17a"/>
+      <stop offset="100%" stop-color="#26a269"/>
+    </linearGradient>
+    <!-- Iconic Lenovo LOQ "O" opposing diagonal stencil notches (top-right / bottom-left) -->
+    <mask id="loqOSplitMask">
+      <rect x="0" y="0" width="64" height="64" fill="#ffffff"/>
+      <g transform="rotate(42 32 32)">
+        <rect x="29.6" y="14" width="4.8" height="10" fill="#000000"/>
+        <rect x="29.6" y="40" width="4.8" height="10" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- 7 sleek swept scimitar cooling-fan blades reaching near full 64px radius for crisp 24px legibility -->
+  <g fill="url(#bladeGrad)" stroke="#161b22" stroke-opacity="0.65" stroke-width="1.15" stroke-linejoin="round">
+    <path d="M 32 19 C 34 9, 43 3, 52 5 C 46 11, 44 18, 41 24 Z" transform="rotate(0 32 32)"/>
+    <path d="M 32 19 C 34 9, 43 3, 52 5 C 46 11, 44 18, 41 24 Z" transform="rotate(51.43 32 32)"/>
+    <path d="M 32 19 C 34 9, 43 3, 52 5 C 46 11, 44 18, 41 24 Z" transform="rotate(102.86 32 32)"/>
+    <path d="M 32 19 C 34 9, 43 3, 52 5 C 46 11, 44 18, 41 24 Z" transform="rotate(154.29 32 32)"/>
+    <path d="M 32 19 C 34 9, 43 3, 52 5 C 46 11, 44 18, 41 24 Z" transform="rotate(205.71 32 32)"/>
+    <path d="M 32 19 C 34 9, 43 3, 52 5 C 46 11, 44 18, 41 24 Z" transform="rotate(257.14 32 32)"/>
+    <path d="M 32 19 C 34 9, 43 3, 52 5 C 46 11, 44 18, 41 24 Z" transform="rotate(308.57 32 32)"/>
+  </g>
+
+  <!-- Recessed dark gunmetal fan hub -->
+  <circle cx="32" cy="32" r="14.2" fill="#161b22" stroke="#dce3ea" stroke-opacity="0.35" stroke-width="1.0"/>
+
+  <!-- Inner Circle styled after the Lenovo LOQ "O": bold geometric squircle-ring with diagonal split cuts -->
+  <g mask="url(#loqOSplitMask)">
+    <rect x="21.5" y="21.5" width="21" height="21" rx="7.6" ry="7.6"
+          fill="none" stroke="url(#loqOGrad)" stroke-width="4.2"/>
+  </g>
+</svg>
